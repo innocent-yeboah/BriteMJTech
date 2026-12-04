@@ -1,3 +1,80 @@
+/**
+ * Content-Security-Policy (REPORT-ONLY for now).
+ *
+ * Shipped as Report-Only so nothing can be blocked while we confirm, in a real
+ * browser console, that every page/form/admin screen is clean. Once clean,
+ * rename the header key below to "Content-Security-Policy" to enforce it.
+ *
+ * Why 'unsafe-inline': Next.js 14 App Router emits inline bootstrap scripts
+ * and the site uses inline style attributes; removing 'unsafe-inline' needs a
+ * per-request nonce (middleware), which is a larger change than this fix.
+ *
+ * Origins that depend on env vars (Supabase, Sentry DSN) are derived at build
+ * time from the same NEXT_PUBLIC_* variables the app reads at runtime.
+ */
+function originOf(value) {
+  try {
+    return value ? new URL(value).origin : "";
+  } catch {
+    return "";
+  }
+}
+
+function buildContentSecurityPolicy() {
+  const isDev = process.env.NODE_ENV !== "production";
+  const supabase = originOf(process.env.NEXT_PUBLIC_SUPABASE_URL);
+  const supabaseWs = supabase ? supabase.replace(/^http/, "ws") : "";
+  const sentry = originOf(process.env.NEXT_PUBLIC_SENTRY_DSN);
+
+  const directives = {
+    "default-src": ["'self'"],
+    "script-src": [
+      "'self'",
+      "'unsafe-inline'",
+      ...(isDev ? ["'unsafe-eval'"] : []),
+      // Consent-gated GA4 and Meta Pixel (components/analytics/consent-analytics.tsx)
+      "https://www.googletagmanager.com",
+      "https://connect.facebook.net",
+    ],
+    "style-src": ["'self'", "'unsafe-inline'"],
+    "img-src": [
+      "'self'",
+      "data:",
+      "blob:",
+      "https://www.google-analytics.com",
+      "https://www.googletagmanager.com",
+      "https://www.facebook.com",
+    ],
+    // next/font self-hosts Google Fonts at build time, so no font CDN needed.
+    "font-src": ["'self'", "data:"],
+    "connect-src": [
+      "'self'", // forms (server actions), /api/*, Sentry tunnel (/monitoring)
+      supabase,
+      supabaseWs,
+      sentry,
+      "https://*.google-analytics.com",
+      "https://*.analytics.google.com",
+      "https://www.googletagmanager.com",
+      "https://www.facebook.com",
+      "https://connect.facebook.net",
+    ].filter(Boolean),
+    // Contact page Google Maps embed
+    "frame-src": ["'self'", "https://www.google.com"],
+    // Sentry Replay uses a blob: worker
+    "worker-src": ["'self'", "blob:"],
+    "manifest-src": ["'self'"],
+    "media-src": ["'self'"],
+    "object-src": ["'none'"],
+    "base-uri": ["'self'"],
+    "form-action": ["'self'"],
+    "frame-ancestors": ["'self'"],
+  };
+
+  return Object.entries(directives)
+    .map(([name, values]) => `${name} ${values.join(" ")}`)
+    .join("; ");
+}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -33,6 +110,10 @@ const nextConfig = {
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          {
+            key: "Content-Security-Policy-Report-Only",
+            value: buildContentSecurityPolicy(),
+          },
           {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=()",
