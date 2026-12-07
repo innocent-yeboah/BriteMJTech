@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Montserrat, Playfair_Display } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { siteConfig } from "@/lib/site";
 
@@ -123,7 +124,10 @@ export default function RootLayout({
       lang="en-GH"
       className={`${inter.variable} ${montserrat.variable} ${playfair.variable}`}
     >
-      <body className="relative min-h-screen">{children}</body>
+      <body className="relative min-h-screen">
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
