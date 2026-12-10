@@ -170,7 +170,19 @@ export function QuoteForm() {
         </ol>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} noValidate className="p-6 md:p-8">
+      <form
+        onSubmit={(event) => {
+          // Safety net: never submit from an earlier step (e.g. Enter key, or a
+          // navigation button that the browser treats as a submit button).
+          if (!isLast) {
+            event.preventDefault();
+            return;
+          }
+          void handleSubmit(onSubmit)(event);
+        }}
+        noValidate
+        className="p-6 md:p-8"
+      >
         {/* Step 1 — Contact */}
         {step === 0 ? (
           <div className="space-y-5 animate-fade-in">
@@ -380,11 +392,12 @@ export function QuoteForm() {
           )}
 
           {!isLast ? (
-            <Button type="button" variant="accent" onClick={next}>
+            <Button key="continue" type="button" variant="accent" onClick={next}>
               Continue <ArrowRight className="h-4 w-4" />
             </Button>
           ) : (
             <Button
+              key="submit"
               type="submit"
               variant="accent"
               size="lg"
