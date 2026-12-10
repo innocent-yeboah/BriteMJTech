@@ -1,9 +1,10 @@
 /**
- * Content-Security-Policy (REPORT-ONLY for now).
+ * Content-Security-Policy (ENFORCING).
  *
- * Shipped as Report-Only so nothing can be blocked while we confirm, in a real
- * browser console, that every page/form/admin screen is clean. Once clean,
- * rename the header key below to "Content-Security-Policy" to enforce it.
+ * Shipped in Report-Only mode first (PR #12); after confirming in a real
+ * browser that every page/form/admin screen is clean, it is now enforced
+ * with the same policy. To roll back, rename the header key below to
+ * "Content-Security-Policy-Report-Only".
  *
  * Why 'unsafe-inline': Next.js 14 App Router emits inline bootstrap scripts
  * and the site uses inline style attributes; removing 'unsafe-inline' needs a
@@ -111,7 +112,7 @@ const nextConfig = {
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           {
-            key: "Content-Security-Policy-Report-Only",
+            key: "Content-Security-Policy",
             value: buildContentSecurityPolicy(),
           },
           {
