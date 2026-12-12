@@ -4,6 +4,26 @@
  * referenced consistently across pages, metadata, and structured data.
  */
 
+/** "0203412477" -> "+233203412477" (international format for schema.org). */
+function toE164(local: string, dial = "233"): string {
+  const digits = local.replace(/\D/g, "");
+  if (digits.startsWith(dial)) return "+" + digits;
+  return "+" + dial + digits.replace(/^0/, "");
+}
+
+const mapPlace = "Spintex Shell Signboard, Accra, Ghana";
+
+/**
+ * Social profile URLs. An empty string hides that icon in the footer and keeps
+ * it out of the schema.org sameAs list (set linkedin to "" to hide LinkedIn).
+ */
+const social: Record<"facebook" | "instagram" | "tiktok" | "linkedin", string> = {
+  facebook: "https://www.facebook.com/1061913280344627",
+  instagram: "https://www.instagram.com/britemjtechnologies/",
+  tiktok: "https://www.tiktok.com/@britemjtechnologies",
+  linkedin: "https://www.linkedin.com/in/brite-m-j-tech",
+};
+
 const rawWhatsApp =
   process.env.NEXT_PUBLIC_COMPANY_WHATSAPP?.replace(/\D/g, "") || "233203412477";
 
@@ -27,18 +47,21 @@ export const siteConfig = {
     email:
       process.env.NEXT_PUBLIC_COMPANY_EMAIL || "info@britemjtechnologies.com",
     whatsapp: rawWhatsApp,
+    phoneIntl: toE164(process.env.NEXT_PUBLIC_COMPANY_PHONE || "0203412477"),
+    phoneAltIntl: toE164(process.env.NEXT_PUBLIC_COMPANY_PHONE_ALT || "0546847109"),
   },
   hours: [
     { day: "Monday – Friday", time: "8:00 AM – 6:00 PM" },
     { day: "Saturday", time: "9:00 AM – 4:00 PM" },
     { day: "Sunday", time: "Emergency only" },
   ],
-  social: {
-    facebook: "https://www.facebook.com/1061913280344627",
-    instagram: "https://www.instagram.com/britemjtechnologies/",
-    tiktok: "https://www.tiktok.com/@britemjtechnologies",
-    linkedin: "https://www.linkedin.com/in/brite-m-j-tech",
-    x: "#",
+  social,
+  /** Google Maps links for the landmark address (no street address supplied yet). */
+  maps: {
+    place: mapPlace,
+    embedUrl: "https://www.google.com/maps?q=" + encodeURIComponent(mapPlace) + "&output=embed",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(mapPlace),
   },
   /**
    * Google Business Profile / Maps listing URL for review CTAs.
@@ -72,6 +95,6 @@ export const mainNav = [
 export const companyStats = [
   { display: "Accra", label: "Based in Spintex" },
   { display: "Free", label: "Site inspections" },
-  { display: "24/7", label: "Support line" },
+  { display: "Mon–Sat", label: "Open · emergency line on Sundays" },
   { display: "One team", label: "Quote to handover" },
 ] as const;

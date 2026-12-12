@@ -68,7 +68,7 @@ export default async function ThankYouPage({ searchParams }: PageProps) {
               key={step.title}
               className="relative rounded-2xl border border-slate-100 bg-white p-6 text-center shadow-card"
             >
-              <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-accent px-3 py-0.5 text-xs font-bold text-white">
+              <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-accent-ink px-3 py-0.5 text-xs font-bold text-white">
                 Step {i + 1}
               </span>
               <span className="mx-auto mt-3 flex h-14 w-14 items-center justify-center rounded-xl bg-brand-gradient text-white">

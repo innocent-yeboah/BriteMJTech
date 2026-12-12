@@ -151,7 +151,7 @@ export function ImageSlideshow({
 
       {images.length > 1 ? (
         <div
-          className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 gap-1.5"
+          className="absolute bottom-1.5 left-1/2 z-10 flex -translate-x-1/2"
           role="tablist"
           aria-label="Slideshow photos"
         >
@@ -162,14 +162,19 @@ export function ImageSlideshow({
               role="tab"
               aria-selected={i === index}
               aria-label={`Show photo ${i + 1}`}
-              className={cn(
-                "h-2 rounded-full transition-all",
-                i === index
-                  ? "w-5 bg-white"
-                  : "w-2 bg-white/55 hover:bg-white/80",
-              )}
+              className="group flex h-6 min-w-6 items-center justify-center px-0.5"
               onClick={() => goTo(i)}
-            />
+            >
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "h-2 rounded-full transition-all",
+                  i === index
+                    ? "w-5 bg-white"
+                    : "w-2 bg-white/55 group-hover:bg-white/80",
+                )}
+              />
+            </button>
           ))}
         </div>
       ) : null}

@@ -9,7 +9,7 @@ export type TrustMarkKind =
 const titles: Record<TrustMarkKind, string> = {
   inspection: "Free site inspection",
   certified: "Certified installations",
-  support: "24/7 support",
+  support: "Sunday emergency line",
   quality: "Quality guaranteed",
 };
 

@@ -28,7 +28,7 @@ export function OrganizationJsonLd() {
     url: siteConfig.url,
     logo: `${siteConfig.url}/images/logo/mj-mark.png`,
     image: `${siteConfig.url}/images/og/default.jpg`,
-    telephone: siteConfig.contact.phone,
+    telephone: siteConfig.contact.phoneIntl,
     email: siteConfig.contact.email,
     slogan: siteConfig.tagline,
     foundingLocation: {
@@ -71,14 +71,14 @@ export function OrganizationJsonLd() {
     contactPoint: [
       {
         "@type": "ContactPoint",
-        telephone: siteConfig.contact.phone,
+        telephone: siteConfig.contact.phoneIntl,
         contactType: "sales",
         areaServed: "GH",
         availableLanguage: ["English"],
       },
       {
         "@type": "ContactPoint",
-        telephone: siteConfig.contact.phoneAlt,
+        telephone: siteConfig.contact.phoneAltIntl,
         contactType: "customer support",
         areaServed: "GH",
         availableLanguage: ["English"],
@@ -114,6 +114,34 @@ export function OrganizationJsonLd() {
       <JsonLd data={website} />
     </>
   );
+}
+
+/** Service schema for a single service detail page, linked to the organization. */
+export function ServiceJsonLd({
+  name,
+  description,
+  slug,
+}: {
+  name: string;
+  description: string;
+  slug: string;
+}) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${siteConfig.url}/services/${slug}#service`,
+    name,
+    serviceType: name,
+    description,
+    url: `${siteConfig.url}/services/${slug}`,
+    provider: { "@id": `${siteConfig.url}/#organization` },
+    areaServed: [
+      { "@type": "City", name: "Accra" },
+      { "@type": "AdministrativeArea", name: "Greater Accra" },
+    ],
+  };
+
+  return <JsonLd data={jsonLd} />;
 }
 
 export function BreadcrumbJsonLd({

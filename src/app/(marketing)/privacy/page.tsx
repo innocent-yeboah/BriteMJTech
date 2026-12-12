@@ -60,7 +60,7 @@ export default function PrivacyPolicyPage() {
             <>
               <p>This policy covers personal information collected through:</p>
               <ul>
-                <li>Our website forms (quote, contact, newsletter)</li>
+                <li>Our website forms (quote and contact)</li>
                 <li>Phone, WhatsApp, email, and in-person enquiries</li>
                 <li>Our staff admin tools used to manage leads and projects</li>
               </ul>
@@ -85,9 +85,6 @@ export default function PrivacyPolicyPage() {
                 <li>
                   <strong>Project details:</strong> property type/size, services
                   of interest, messages, preferred inspection date/time
-                </li>
-                <li>
-                  <strong>Newsletter:</strong> email address if you subscribe
                 </li>
                 <li>
                   <strong>Technical data:</strong> basic server logs such as IP
@@ -117,9 +114,6 @@ export default function PrivacyPolicyPage() {
                   Send transactional messages (for example, confirmation that we
                   received your request)
                 </li>
-                <li>
-                  Send optional tips or offers if you subscribe to our newsletter
-                </li>
                 <li>Improve our website, prevent abuse, and keep systems secure</li>
                 <li>Meet legal, accounting, and regulatory obligations</li>
               </ul>
@@ -147,8 +141,9 @@ export default function PrivacyPolicyPage() {
                   rights
                 </li>
                 <li>
-                  <strong>Consent</strong> — for optional marketing such as
-                  newsletter emails (you can unsubscribe at any time)
+                  <strong>Consent</strong> — for optional analytics and marketing
+                  cookies (you can change your choice at any time using
+                  Cookie settings in the footer)
                 </li>
                 <li>
                   <strong>Legal obligation</strong> — where the law requires us
@@ -205,10 +200,6 @@ export default function PrivacyPolicyPage() {
                   customer relationship and a reasonable period afterward for
                   follow-up, warranty, and accounting
                 </li>
-                <li>
-                  Newsletter subscriptions — until you unsubscribe or we close
-                  the list
-                </li>
                 <li>Server logs — for a short operational period unless needed for security investigations</li>
               </ul>
             </>
@@ -240,7 +231,7 @@ export default function PrivacyPolicyPage() {
                 <li>Correct inaccurate or incomplete information</li>
                 <li>Delete information we no longer need to keep</li>
                 <li>Object to or restrict certain processing</li>
-                <li>Withdraw marketing consent (newsletter) at any time</li>
+                <li>Withdraw consent for optional analytics and marketing cookies at any time (Cookie settings, in the footer)</li>
               </ul>
               <p>
                 To exercise these rights, email{" "}

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Phone, Mail, MapPin, Clock, MessageCircle } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, MessageCircle, Navigation } from "lucide-react";
 import { PageHero } from "@/components/sections/page-hero";
 import { Container } from "@/components/ui/container";
 import { ContactForm } from "@/components/forms/contact-form";
@@ -19,8 +19,6 @@ export const metadata: Metadata = createPageMetadata({
     "Spintex security contact",
   ],
 });
-
-const mapQuery = encodeURIComponent("Spintex Shell Signboard, Accra, Ghana");
 
 export default function ContactPage() {
   return (
@@ -82,7 +80,20 @@ export default function ContactPage() {
                   icon={<MapPin className="h-5 w-5" />}
                   label="Visit Us"
                 >
-                  {siteConfig.address.full}
+                  <p>{siteConfig.address.full}</p>
+                  <a
+                    href={siteConfig.maps.directionsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1.5 inline-flex items-center gap-1.5 font-semibold text-accent-ink hover:underline"
+                  >
+                    <Navigation className="h-4 w-4" aria-hidden="true" />
+                    Get directions
+                    <span className="sr-only"> in Google Maps (opens in a new tab)</span>
+                  </a>
+                  <p className="mt-1 text-sm text-slate-500">
+                    The map pin marks the Shell signboard landmark at Spintex.
+                  </p>
                 </ContactItem>
                 <ContactItem
                   icon={<Clock className="h-5 w-5" />}
@@ -129,7 +140,7 @@ export default function ContactPage() {
       <section aria-label="Our location on the map">
         <iframe
           title="Brite MJ Technologies location — Spintex, Accra"
-          src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
+          src={siteConfig.maps.embedUrl}
           width="100%"
           height="440"
           loading="lazy"

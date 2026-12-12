@@ -44,11 +44,26 @@
   }
 
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-accent;
+    @apply inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-accent-ink;
   }
 
   .prose-muted {
     @apply text-base leading-relaxed text-slate-600;
+  }
+}
+
+/* Keep page content and the WhatsApp button clear of the compact cookie bar on phones. */
+.wa-float {
+  transition: bottom 0.2s ease;
+}
+
+@media (max-width: 767px) {
+  html[data-cookie-banner="open"] footer {
+    padding-bottom: 8.5rem;
+  }
+
+  html[data-cookie-banner="open"] .wa-float {
+    bottom: 9rem;
   }
 }
 

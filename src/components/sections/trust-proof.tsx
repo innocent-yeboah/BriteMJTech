@@ -18,8 +18,8 @@ export function TrustProof() {
             <figure>
               <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[5/4]">
                 <Image
-                  src="/images/cctv/install-1.webp"
-                  alt="Illustrative photo of a technician installing a CCTV camera"
+                  src="/images/networking/engineer-laptop.webp"
+                  alt="Illustrative photo of an engineer configuring network equipment at a rack"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover object-center"

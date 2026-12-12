@@ -135,9 +135,9 @@ export function QuoteForm() {
                     className={cn(
                       "flex h-10 w-10 items-center justify-center rounded-full border-2 transition-colors",
                       complete
-                        ? "border-accent bg-accent text-white"
+                        ? "border-accent-ink bg-accent-ink text-white"
                         : active
-                          ? "border-accent bg-white text-accent"
+                          ? "border-accent bg-white text-accent-ink"
                           : "border-white/30 bg-transparent text-white/50",
                     )}
                   >
@@ -305,7 +305,7 @@ export function QuoteForm() {
                         className={cn(
                           "flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2",
                           checked
-                            ? "border-accent bg-accent text-white"
+                            ? "border-accent-ink bg-accent-ink text-white"
                             : "border-slate-300",
                         )}
                       >
@@ -364,7 +364,7 @@ export function QuoteForm() {
               </ul>
             </div>
             {serverError ? (
-              <p role="alert" className="text-sm font-medium text-accent">
+              <p role="alert" className="text-sm font-medium text-accent-ink">
                 {serverError}
               </p>
             ) : null}

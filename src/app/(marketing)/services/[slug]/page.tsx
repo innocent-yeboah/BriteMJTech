@@ -10,7 +10,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { Button } from "@/components/ui/button";
 import { ImageSlideshow } from "@/components/ui/image-slideshow";
 import { ServiceVideo } from "@/components/ui/service-video";
-import { BreadcrumbJsonLd } from "@/components/structured-data";
+import { BreadcrumbJsonLd, ServiceJsonLd } from "@/components/structured-data";
 import { WhatsAppCtaButton } from "@/components/analytics/tracked-ctas";
 import {
   getProductsForService,
@@ -64,6 +64,11 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
   return (
     <>
+      <ServiceJsonLd
+        name={service.name}
+        description={service.shortDescription}
+        slug={service.slug}
+      />
       <BreadcrumbJsonLd
         items={[
           { name: "Home", url: "/" },

@@ -56,7 +56,7 @@ export function Hero() {
                 className="absolute inset-0 bg-gradient-to-t from-brand-950/70 via-transparent to-transparent"
               />
               <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+                <p className="inline-block rounded bg-black/55 px-2 py-0.5 text-xs font-semibold uppercase tracking-[0.18em] text-white">
                   Illustrative
                 </p>
                 <p className="mt-1 text-sm font-medium text-white sm:text-base">
@@ -64,10 +64,6 @@ export function Hero() {
                 </p>
               </div>
             </div>
-            <div
-              aria-hidden="true"
-              className="absolute -bottom-3 -left-3 h-16 w-16 rounded-xl border border-accent/30 bg-accent/10"
-            />
           </div>
 
           <div className="text-center lg:col-start-1 lg:row-start-2 lg:text-left">
