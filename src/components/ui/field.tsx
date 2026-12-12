@@ -52,7 +52,7 @@ export function Label({
       className={cn("mb-1.5 block text-sm font-semibold text-brand-950", className)}
     >
       {children}
-      {required ? <span className="ml-0.5 text-accent">*</span> : null}
+      {required ? <span className="ml-0.5 text-accent-ink">*</span> : null}
     </label>
   );
 }
@@ -60,7 +60,7 @@ export function Label({
 export function FieldError({ message }: { message?: string }) {
   if (!message) return null;
   return (
-    <p role="alert" className="mt-1.5 text-sm font-medium text-accent">
+    <p role="alert" className="mt-1.5 text-sm font-medium text-accent-ink">
       {message}
     </p>
   );

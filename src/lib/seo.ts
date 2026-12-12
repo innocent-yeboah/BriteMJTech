@@ -23,6 +23,20 @@ export const defaultKeywords = [
   "free site inspection Accra",
 ] as const;
 
+/**
+ * Keep meta descriptions inside what search results show (about 155 characters),
+ * cutting at a sentence end where one falls late enough, else at a word.
+ */
+export function trimDescription(text: string, max = 155): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  const slice = clean.slice(0, max);
+  const sentenceEnd = Math.max(slice.lastIndexOf(". "), slice.lastIndexOf("."));
+  if (sentenceEnd >= 80) return slice.slice(0, sentenceEnd + 1);
+  const wordEnd = slice.lastIndexOf(" ");
+  return slice.slice(0, wordEnd > 0 ? wordEnd : max).replace(/[,;:—-]+$/, "") + "…";
+}
+
 type PageSeoInput = {
   title: string;
   description: string;
@@ -45,6 +59,7 @@ export function createPageMetadata({
   noIndex = false,
 }: PageSeoInput): Metadata {
   const url = path === "/" ? siteConfig.url : `${siteConfig.url}${path}`;
+  description = trimDescription(description);
   const ogImage = image
     ? {
         url: image,

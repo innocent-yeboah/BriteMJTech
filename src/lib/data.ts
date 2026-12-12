@@ -501,7 +501,7 @@ export const whyChooseUs: WhyChoosePillar[] = [
 export const trustBadges = [
   { kind: "inspection" as const, label: "Free Site Inspection" },
   { kind: "certified" as const, label: "Certified Installations" },
-  { kind: "support" as const, label: "24/7 Support" },
+  { kind: "support" as const, label: "Sunday Emergency Line" },
   { kind: "quality" as const, label: "Quality Guaranteed" },
 ];
 

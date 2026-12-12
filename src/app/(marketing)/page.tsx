@@ -11,7 +11,7 @@ import { ScrollReveal } from "@/components/effects/scroll-reveal";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "CCTV, Fencing & Gate Security Installed in Accra",
+  title: "CCTV, Fencing & Gate Security, Accra",
   description:
     "We install CCTV, electric fencing, gate motors, video intercoms and networking across Accra. Free site visit before we quote.",
   path: "/",

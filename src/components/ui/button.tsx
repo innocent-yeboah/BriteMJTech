@@ -11,7 +11,7 @@ const variants: Record<Variant, string> = {
   primary:
     "bg-brand-700 text-white shadow-sm hover:bg-brand-800 hover:shadow-md active:scale-[0.98]",
   accent:
-    "bg-accent text-white shadow-sm hover:bg-accent-600 hover:shadow-md active:scale-[0.98]",
+    "bg-accent-ink text-white shadow-sm hover:bg-accent-700 hover:shadow-md active:scale-[0.98]",
   outline:
     "border-2 border-brand-700 text-brand-700 hover:bg-brand-700 hover:text-white",
   ghost: "text-brand-700 hover:bg-brand-50",

@@ -37,6 +37,8 @@ const config: Config = {
         accent: {
           // Accent Red/Orange
           DEFAULT: "#E63946",
+          // Text/button tint that passes WCAG AA (4.5:1) with white and on light greys.
+          ink: "#D62839",
           50: "#fdf2f3",
           100: "#fbe0e2",
           200: "#f7c5c9",

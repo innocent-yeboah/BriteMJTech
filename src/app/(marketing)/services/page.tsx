@@ -78,7 +78,7 @@ export default function ServicesPage() {
                     <p className="mt-2 text-sm leading-relaxed text-slate-600">
                       {service.shortDescription}
                     </p>
-                    <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-accent">
+                    <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-accent-ink">
                       {productCount > 0
                         ? `${productCount} installation products`
                         : "View service details"}

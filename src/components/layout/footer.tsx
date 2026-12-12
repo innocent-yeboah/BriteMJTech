@@ -25,9 +25,9 @@ export function Footer() {
             <Link
               href="/"
               className="group inline-flex max-w-full rounded-sm"
-              aria-label={`${siteConfig.name} home`}
             >
               <Logo light wordmark />
+              <span className="sr-only"> home</span>
             </Link>
             <p className="mt-3 max-w-xs text-sm leading-snug text-brand-100/80 md:mt-4 md:leading-relaxed">
               <span className="md:hidden">{siteConfig.tagline}</span>
@@ -42,43 +42,45 @@ export function Footer() {
                 aria-label="Facebook"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-accent md:h-9 md:w-9"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-accent"
               >
-                <Facebook className="h-3.5 w-3.5 md:h-4 md:w-4" />
+                <Facebook className="h-4 w-4" />
               </a>
               <a
                 href={siteConfig.social.instagram}
                 aria-label="Instagram"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-accent md:h-9 md:w-9"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-accent"
               >
-                <Instagram className="h-3.5 w-3.5 md:h-4 md:w-4" />
+                <Instagram className="h-4 w-4" />
               </a>
               <a
                 href={siteConfig.social.tiktok}
                 aria-label="TikTok"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-accent md:h-9 md:w-9"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-accent"
               >
                 <svg
                   viewBox="0 0 24 24"
                   aria-hidden="true"
-                  className="h-3.5 w-3.5 fill-current md:h-4 md:w-4"
+                  className="h-4 w-4 fill-current"
                 >
                   <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.77a8.2 8.2 0 0 0 4.76 1.52V6.84a4.85 4.85 0 0 1-1-.15Z" />
                 </svg>
               </a>
-              <a
-                href={siteConfig.social.linkedin}
-                aria-label="LinkedIn"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-accent md:h-9 md:w-9"
-              >
-                <Linkedin className="h-3.5 w-3.5 md:h-4 md:w-4" />
-              </a>
+              {siteConfig.social.linkedin ? (
+                <a
+                  href={siteConfig.social.linkedin}
+                  aria-label="LinkedIn"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-accent"
+                >
+                  <Linkedin className="h-4 w-4" />
+                </a>
+              ) : null}
             </div>
           </div>
 
@@ -133,9 +135,15 @@ export function Footer() {
             <ul className="mt-2.5 space-y-2 text-sm md:mt-4 md:space-y-3">
               <li className="flex items-start gap-2.5 md:gap-3">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-                <span className="text-brand-100/80">
+                <a
+                  href={siteConfig.maps.directionsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-brand-100/80 transition-colors hover:text-accent"
+                >
                   {siteConfig.address.full}
-                </span>
+                  <span className="sr-only"> (get directions in Google Maps)</span>
+                </a>
               </li>
               <li className="flex items-center gap-2.5 md:gap-3">
                 <Phone className="h-4 w-4 shrink-0 text-accent" />

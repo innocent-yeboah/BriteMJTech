@@ -7,8 +7,8 @@ import { WhatsAppCtaButton } from "@/components/analytics/tracked-ctas";
 
 const installationPhotos = [
   {
-    src: "/images/cctv/install-1.webp",
-    alt: "Illustrative photo of a technician installing a CCTV camera",
+    src: "/images/cctv/camera-closeup.webp",
+    alt: "Illustrative photo of an outdoor CCTV camera on a wall bracket",
     label: "CCTV installation",
   },
   {

@@ -41,9 +41,9 @@ export function Navbar() {
         <Link
           href="/"
           className="group flex shrink-0 items-center rounded-sm"
-          aria-label={`${siteConfig.name} home`}
         >
           <Logo wordmark />
+          <span className="sr-only"> home</span>
         </Link>
 
         <ul className="hidden shrink-0 items-center gap-1 lg:flex">
@@ -59,7 +59,7 @@ export function Navbar() {
                   className={cn(
                     "rounded-md px-4 py-2 text-sm font-semibold transition-colors",
                     active
-                      ? "text-accent"
+                      ? "text-accent-ink"
                       : "text-brand-950 hover:text-brand-600",
                   )}
                   aria-current={active ? "page" : undefined}

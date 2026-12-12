@@ -25,7 +25,7 @@ export function WhatsAppButton() {
   }, [open]);
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+    <div className="wa-float fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
       {open ? (
         <div className="w-72 animate-fade-up overflow-hidden rounded-2xl bg-white shadow-card-hover ring-1 ring-slate-200">
           <div className="bg-[#075E54] px-4 py-3 text-white">

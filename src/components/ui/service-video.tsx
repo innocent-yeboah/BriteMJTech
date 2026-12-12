@@ -28,11 +28,16 @@ export function ServiceVideo({
   const [muted, setMuted] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [inView, setInView] = useState(false);
+  const [saveData, setSaveData] = useState(false);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const updatePreference = () => setReducedMotion(mediaQuery.matches);
     updatePreference();
+    // Respect the browser's Data Saver setting: show the poster, skip the download.
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } })
+      .connection;
+    setSaveData(Boolean(connection?.saveData));
     mediaQuery.addEventListener("change", updatePreference);
     return () => mediaQuery.removeEventListener("change", updatePreference);
   }, []);
@@ -57,14 +62,14 @@ export function ServiceVideo({
     const node = ref.current;
     if (!node || !inView) return;
     node.muted = muted;
-    if (reducedMotion) {
+    if (reducedMotion || saveData) {
       node.pause();
       return;
     }
     void node.play().catch(() => {
       /* Autoplay can still be blocked; poster remains visible. */
     });
-  }, [muted, reducedMotion, inView]);
+  }, [muted, reducedMotion, saveData, inView]);
 
   return (
     <div
@@ -74,7 +79,18 @@ export function ServiceVideo({
         className,
       )}
     >
-      {inView && !reducedMotion ? (
+      {fit === "contain" && poster ? (
+        // Blurred copy of the poster fills the bars beside a portrait video.
+        // eslint-disable-next-line @next/next/no-img-element -- decorative backdrop
+        <img
+          src={poster}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-2xl"
+        />
+      ) : null}
+
+      {inView && !reducedMotion && !saveData ? (
         <video
           ref={ref}
           className={cn(
@@ -107,7 +123,7 @@ export function ServiceVideo({
         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-950/40 via-transparent to-transparent"
       />
 
-      {showSoundControl && inView && !reducedMotion ? (
+      {showSoundControl && inView && !reducedMotion && !saveData ? (
         <button
           type="button"
           onClick={() => setMuted((m) => !m)}
