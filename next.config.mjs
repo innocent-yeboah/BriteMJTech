@@ -33,9 +33,10 @@ function buildContentSecurityPolicy() {
       "'self'",
       "'unsafe-inline'",
       ...(isDev ? ["'unsafe-eval'"] : []),
-      // Consent-gated GA4 and Meta Pixel (components/analytics/consent-analytics.tsx)
+      // Consent-gated GA4, Meta Pixel and TikTok Pixel (components/analytics/consent-analytics.tsx)
       "https://www.googletagmanager.com",
       "https://connect.facebook.net",
+      "https://analytics.tiktok.com",
     ],
     "style-src": ["'self'", "'unsafe-inline'"],
     "img-src": [
@@ -45,6 +46,7 @@ function buildContentSecurityPolicy() {
       "https://www.google-analytics.com",
       "https://www.googletagmanager.com",
       "https://www.facebook.com",
+      "https://analytics.tiktok.com",
     ],
     // next/font self-hosts Google Fonts at build time, so no font CDN needed.
     "font-src": ["'self'", "data:"],
@@ -58,6 +60,7 @@ function buildContentSecurityPolicy() {
       "https://www.googletagmanager.com",
       "https://www.facebook.com",
       "https://connect.facebook.net",
+      "https://analytics.tiktok.com",
     ].filter(Boolean),
     // Contact page Google Maps embed
     "frame-src": ["'self'", "https://www.google.com"],
