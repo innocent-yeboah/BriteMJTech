@@ -36,7 +36,7 @@ export const siteConfig = {
   social: {
     facebook: "https://www.facebook.com/1061913280344627",
     instagram: "https://www.instagram.com/britemjtechnologies/",
-    tiktok: "https://www.tiktok.com/@britemjtechnology",
+    tiktok: "https://www.tiktok.com/@britemjtechnologies",
     linkedin: "https://www.linkedin.com/in/brite-m-j-tech",
     x: "#",
   },
