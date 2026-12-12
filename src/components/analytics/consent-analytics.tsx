@@ -1,18 +1,27 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 import {
   getGaMeasurementId,
   getMetaPixelId,
-  type AnalyticsEventParams,
+  getTikTokPixelId,
 } from "@/lib/analytics";
 import { readCookieConsent, type CookieConsent } from "@/lib/cookies";
 
 /**
- * Loads GA4 and/or Meta Pixel only after cookie consent.
+ * Loads GA4, Meta Pixel and TikTok Pixel only after cookie consent:
+ *  - GA4 needs consent.analytics + NEXT_PUBLIC_GA_MEASUREMENT_ID
+ *  - Meta Pixel needs consent.marketing + NEXT_PUBLIC_META_PIXEL_ID
+ *  - TikTok Pixel needs consent.marketing + NEXT_PUBLIC_TIKTOK_PIXEL_ID
  * Listens for consent changes so Accept all enables trackers without reload.
+ *
+ * Page views: each tracker records the FIRST page view itself when it loads
+ * (GA4 via gtag config, Meta/TikTok via the loader snippet). Client-side
+ * navigations (App Router does not reload the page) are reported by
+ * useRouteChange below, which deliberately skips the initial path so nothing
+ * is double-counted.
  */
 export function ConsentAnalytics() {
   const pathname = usePathname();
@@ -41,26 +50,52 @@ export function ConsentAnalytics() {
 
   const gaId = getGaMeasurementId();
   const pixelId = getMetaPixelId();
+  const tiktokId = getTikTokPixelId();
   const enableGa = Boolean(consent.analytics && gaId);
   const enablePixel = Boolean(consent.marketing && pixelId);
+  const enableTikTok = Boolean(consent.marketing && tiktokId);
 
   return (
     <>
       {enableGa && gaId ? <GoogleAnalytics measurementId={gaId} /> : null}
       {enablePixel && pixelId ? <MetaPixel pixelId={pixelId} /> : null}
+      {enableTikTok && tiktokId ? <TikTokPixel pixelId={tiktokId} /> : null}
     </>
   );
 }
 
-function GoogleAnalytics({ measurementId }: { measurementId: string }) {
+/**
+ * Calls `onChange` whenever the pathname changes after this component
+ * mounted. The path present at mount is NOT reported (the tracker's own
+ * loader already reports it), which prevents double-firing on first load.
+ * Query-string-only changes are intentionally ignored (filters, tokens).
+ */
+function useRouteChange(onChange: (pathname: string) => void) {
   const pathname = usePathname();
+  const lastPath = useRef<string | null>(null);
+  const handler = useRef(onChange);
+  handler.current = onChange;
 
   useEffect(() => {
+    if (lastPath.current === null) {
+      lastPath.current = pathname;
+      return;
+    }
+    if (lastPath.current === pathname) return;
+    lastPath.current = pathname;
+    handler.current(pathname);
+  }, [pathname]);
+}
+
+function GoogleAnalytics({ measurementId }: { measurementId: string }) {
+  useRouteChange((path) => {
     if (typeof window.gtag !== "function") return;
     window.gtag("event", "page_view", {
-      page_path: pathname,
-    } satisfies AnalyticsEventParams);
-  }, [pathname]);
+      page_path: path,
+      page_location: window.location.href,
+      page_title: document.title,
+    });
+  });
 
   return (
     <>
@@ -74,7 +109,7 @@ function GoogleAnalytics({ measurementId }: { measurementId: string }) {
           function gtag(){dataLayer.push(arguments);}
           window.gtag = gtag;
           gtag('js', new Date());
-          gtag('config', '${measurementId}', { anonymize_ip: true, send_page_view: false });
+          gtag('config', '${measurementId}', { anonymize_ip: true });
         `}
       </Script>
     </>
@@ -82,6 +117,11 @@ function GoogleAnalytics({ measurementId }: { measurementId: string }) {
 }
 
 function MetaPixel({ pixelId }: { pixelId: string }) {
+  useRouteChange(() => {
+    if (typeof window.fbq !== "function") return;
+    window.fbq("track", "PageView");
+  });
+
   return (
     <>
       <Script id="meta-pixel-init" strategy="afterInteractive">
@@ -109,5 +149,24 @@ function MetaPixel({ pixelId }: { pixelId: string }) {
         />
       </noscript>
     </>
+  );
+}
+
+function TikTokPixel({ pixelId }: { pixelId: string }) {
+  useRouteChange(() => {
+    if (typeof window.ttq?.page !== "function") return;
+    window.ttq.page();
+  });
+
+  return (
+    <Script id="tiktok-pixel-init" strategy="afterInteractive">
+      {`
+        !function (w, d, t) {
+          w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script");n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+          ttq.load('${pixelId}');
+          ttq.page();
+        }(window, document, 'ttq');
+      `}
+    </Script>
   );
 }
