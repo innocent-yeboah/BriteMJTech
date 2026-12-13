@@ -43,8 +43,8 @@ export function Hero() {
           <div className="relative mx-auto w-full max-w-xl lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-w-none">
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 bg-brand-900 shadow-2xl shadow-black/25">
               <Image
-                src="/images/real/britemj-cctv-ladder-install.webp"
-                alt="BriteMJ technician on a ladder installing a CCTV dome camera on a steel beam"
+                src="/images/real/britemj-team-display-stands.webp"
+                alt="Two BriteMJ team members in high-visibility vests standing beside interactive display stands on site"
                 fill
                 priority
                 quality={80}
@@ -57,7 +57,7 @@ export function Hero() {
               />
               <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6">
                 <p className="text-sm font-medium text-white sm:text-base">
-                  CCTV installation by BriteMJ
+                  The BriteMJ team on site
                 </p>
               </div>
             </div>

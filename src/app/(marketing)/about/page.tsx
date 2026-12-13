@@ -73,8 +73,8 @@ export default function AboutPage() {
           <div className="grid items-center gap-12 lg:grid-cols-2">
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-card">
               <Image
-                src="/images/real/britemj-cctv-ladder-install.webp"
-                alt="BriteMJ technician on a ladder installing a CCTV dome camera on a steel beam"
+                src="/images/real/britemj-team-interactive-display.webp"
+                alt="Three BriteMJ team members standing beside an interactive display on site"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover object-[55%_center]"
