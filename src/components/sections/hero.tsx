@@ -43,8 +43,8 @@ export function Hero() {
           <div className="relative mx-auto w-full max-w-xl lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-w-none">
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 bg-brand-900 shadow-2xl shadow-black/25">
               <Image
-                src="/images/cctv/install-1.webp"
-                alt="Illustrative photo of a technician installing a CCTV security camera"
+                src="/images/real/britemj-cctv-ladder-install.webp"
+                alt="BriteMJ technician on a ladder installing a CCTV dome camera on a steel beam"
                 fill
                 priority
                 quality={80}
@@ -56,11 +56,8 @@ export function Hero() {
                 className="absolute inset-0 bg-gradient-to-t from-brand-950/70 via-transparent to-transparent"
               />
               <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6">
-                <p className="inline-block rounded bg-black/55 px-2 py-0.5 text-xs font-semibold uppercase tracking-[0.18em] text-white">
-                  Illustrative
-                </p>
-                <p className="mt-1 text-sm font-medium text-white sm:text-base">
-                  The kind of CCTV installation we design and fit
+                <p className="text-sm font-medium text-white sm:text-base">
+                  CCTV installation by BriteMJ
                 </p>
               </div>
             </div>
