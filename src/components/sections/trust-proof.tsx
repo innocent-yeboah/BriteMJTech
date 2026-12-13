@@ -6,7 +6,7 @@ import { WhatsAppCtaButton } from "@/components/analytics/tracked-ctas";
 import { ScrollReveal } from "@/components/effects/scroll-reveal";
 
 /**
- * How an install is handled. The photo is an illustration, not a client case study.
+ * How an install is handled. The photo is a real BriteMJ install photo, not a client case study.
  * Named testimonials stay unpublished until owner-verified.
  */
 export function TrustProof() {
@@ -18,15 +18,15 @@ export function TrustProof() {
             <figure>
               <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[5/4]">
                 <Image
-                  src="/images/networking/engineer-laptop.webp"
-                  alt="Illustrative photo of an engineer configuring network equipment at a rack"
+                  src="/images/real/britemj-cable-pulling-onsite.webp"
+                  alt="BriteMJ technician running network cable on site"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover object-center"
                 />
               </div>
               <figcaption className="mt-2 text-xs font-medium uppercase tracking-wide text-slate-500">
-                Illustrative photo
+                BriteMJ technician on site
               </figcaption>
             </figure>
           </ScrollReveal>

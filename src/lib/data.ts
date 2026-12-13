@@ -66,11 +66,19 @@ export const services: Service[] = [
     ],
     icon: "cctv",
     iconImage: "/images/icons/cctv-real.webp",
-    image: "/images/cctv/hikvision-street-view.webp",
+    image: "/images/real/britemj-cctv-ladder-install.webp",
     video: "/videos/cctv-office.mp4",
     videoPoster: "/videos/cctv-office.jpg",
     videoFit: "contain",
     gallery: [
+      {
+        src: "/images/real/britemj-cctv-ladder-install.webp",
+        alt: "BriteMJ technician on a ladder installing a CCTV dome camera on a steel beam",
+      },
+      {
+        src: "/images/real/britemj-cctv-warehouse-install.webp",
+        alt: "BriteMJ technician on a ladder installing a CCTV camera inside a warehouse",
+      },
       {
         src: "/images/cctv/hikvision-street-view.webp",
         alt: "Hikvision bullet CCTV camera installed under a roof eave overlooking the street",
@@ -166,8 +174,12 @@ export const services: Service[] = [
     icon: "network",
     iconImage: "/images/icons/network-real.webp",
     iconImagePosition: "68% 52%",
-    image: "/images/networking/rack-install-monitor.webp",
+    image: "/images/real/britemj-cable-pulling-onsite.webp",
     gallery: [
+      {
+        src: "/images/real/britemj-cable-pulling-onsite.webp",
+        alt: "BriteMJ technician running network cable on site",
+      },
       {
         src: "/images/networking/rack-install-monitor.webp",
         alt: "Technician installing wall-mounted network racks above a multi-camera monitoring screen",

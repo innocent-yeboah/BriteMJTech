@@ -7,9 +7,10 @@ import { WhatsAppCtaButton } from "@/components/analytics/tracked-ctas";
 
 const installationPhotos = [
   {
-    src: "/images/cctv/camera-closeup.webp",
-    alt: "Illustrative photo of an outdoor CCTV camera on a wall bracket",
+    src: "/images/real/britemj-cctv-warehouse-install.webp",
+    alt: "BriteMJ technician on a ladder installing a CCTV camera inside a warehouse",
     label: "CCTV installation",
+    real: true,
   },
   {
     src: "/images/cctv/install-2.webp",
@@ -36,7 +37,12 @@ const installationPhotos = [
     alt: "Illustrative photo of outdoor CCTV cameras mounted on a pole",
     label: "Outdoor surveillance",
   },
-] as const;
+] as readonly {
+  src: string;
+  alt: string;
+  label: string;
+  real?: boolean;
+}[];
 
 export function InstallationProof() {
   return (
@@ -50,8 +56,8 @@ export function InstallationProof() {
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-brand-100">
               Cameras on walls, electric fence lines, monitoring screens —
-              illustrations of the systems we design and install across Accra
-              and Ghana.
+              photos from our own installs, plus illustrations of the systems
+              we design and install across Accra and Ghana.
             </p>
           </div>
         </ScrollReveal>
@@ -74,7 +80,7 @@ export function InstallationProof() {
               <figcaption className="px-4 py-3 text-sm font-semibold text-white/90">
                 {photo.label}
                 <span className="mt-0.5 block text-xs font-medium uppercase tracking-wide text-white/60">
-                  Illustrative
+                  {photo.real ? "BriteMJ install photo" : "Illustrative"}
                 </span>
               </figcaption>
             </figure>

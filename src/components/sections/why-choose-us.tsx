@@ -22,8 +22,8 @@ export function WhyChooseUs() {
           <ScrollReveal variant="left" className="relative lg:col-span-5">
             <div className="relative aspect-[4/5] overflow-hidden sm:aspect-[5/6]">
               <Image
-                src="/images/hero/team-install.webp"
-                alt="Brite MJ Technologies technicians installing security systems on site in Accra"
+                src="/images/real/britemj-maglock-door-install.webp"
+                alt="BriteMJ technicians fitting a magnetic door lock on site"
                 fill
                 sizes="(max-width: 1024px) 100vw, 42vw"
                 className="object-cover object-[55%_center]"
