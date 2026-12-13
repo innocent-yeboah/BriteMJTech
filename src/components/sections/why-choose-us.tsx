@@ -22,11 +22,11 @@ export function WhyChooseUs() {
           <ScrollReveal variant="left" className="relative lg:col-span-5">
             <div className="relative aspect-[4/5] overflow-hidden sm:aspect-[5/6]">
               <Image
-                src="/images/real/britemj-maglock-door-install.webp"
-                alt="BriteMJ technicians fitting a magnetic door lock on site"
+                src="/images/real/britemj-team-member-blue-cap.webp"
+                alt="BriteMJ team member in a blue cap and high-visibility vest holding a display stand on site"
                 fill
                 sizes="(max-width: 1024px) 100vw, 42vw"
-                className="object-cover object-[55%_center]"
+                className="object-cover object-center"
               />
               <div
                 aria-hidden="true"

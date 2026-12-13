@@ -80,6 +80,10 @@ export const services: Service[] = [
         alt: "BriteMJ technician on a ladder installing a CCTV camera inside a warehouse",
       },
       {
+        src: "/images/real/britemj-team-display-stands.webp",
+        alt: "Two BriteMJ team members in high-visibility vests standing beside interactive display stands on site",
+      },
+      {
         src: "/images/cctv/hikvision-street-view.webp",
         alt: "Hikvision bullet CCTV camera installed under a roof eave overlooking the street",
       },
@@ -270,8 +274,16 @@ export const services: Service[] = [
     icon: "intercom",
     iconImage: "/images/icons/intercom-lock.webp",
     iconImagePosition: "50% 45%",
-    image: "/images/intercom/outdoor-call.webp",
+    image: "/images/real/britemj-maglock-door-install.webp",
     gallery: [
+      {
+        src: "/images/real/britemj-maglock-door-install.webp",
+        alt: "BriteMJ technicians fitting a magnetic door lock on site",
+      },
+      {
+        src: "/images/real/britemj-keypad-door-install.webp",
+        alt: "Two BriteMJ technicians fitting an access-control keypad beside a door",
+      },
       {
         src: "/images/intercom/outdoor-call.webp",
         alt: "Visitor pressing the call button on an outdoor video intercom at a gate",
@@ -311,11 +323,21 @@ export const services: Service[] = [
     icon: "shield",
     iconImage: "/images/icons/smart-security-lock.webp",
     iconImagePosition: "50% 48%",
-    image: "/videos/smart-security.jpg",
+    image: "/images/real/britemj-interactive-display-setup.webp",
     video: "/videos/smart-security.mp4",
     videoPoster: "/videos/smart-security.jpg",
     videoFit: "contain",
     videoHasAudio: false,
+    gallery: [
+      {
+        src: "/images/real/britemj-interactive-display-setup.webp",
+        alt: "Two BriteMJ technicians setting up a large interactive display",
+      },
+      {
+        src: "/images/real/britemj-team-interactive-display.webp",
+        alt: "Three BriteMJ team members standing beside an interactive display on site",
+      },
+    ],
     featured: true,
   },
   {
@@ -360,6 +382,8 @@ export interface Project {
   category: ProjectCategory;
   image: string;
   imageCaption: string;
+  /** Alt text for a real BriteMJ photo; omitted for illustrative stock. */
+  imageAlt?: string;
 }
 
 export const projects: Project[] = [
@@ -418,8 +442,9 @@ export const projects: Project[] = [
     outcome:
       "Review what happened on the floor, and check a live view when you are away from the shop.",
     category: "commercial",
-    image: "/images/projects/retail-store-surveillance.webp",
-    imageCaption: "Illustrative",
+    image: "/images/real/britemj-interactive-display-setup.webp",
+    imageCaption: "BriteMJ install photo",
+    imageAlt: "Two BriteMJ technicians setting up a large interactive display",
   },
   {
     id: "p5",
@@ -431,8 +456,9 @@ export const projects: Project[] = [
     outcome:
       "Residents can see visitors and control the shared gate without walking down to the entrance.",
     category: "residential",
-    image: "/images/about/homes-residences.webp",
-    imageCaption: "Illustrative",
+    image: "/images/real/britemj-maglock-door-install.webp",
+    imageCaption: "BriteMJ install photo",
+    imageAlt: "BriteMJ technicians fitting a magnetic door lock on site",
   },
   {
     id: "p6",

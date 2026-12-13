@@ -13,14 +13,16 @@ const installationPhotos = [
     real: true,
   },
   {
-    src: "/images/cctv/install-2.webp",
-    alt: "Illustrative photo of a technician adjusting a CCTV camera",
+    src: "/images/real/britemj-cctv-ladder-install.webp",
+    alt: "BriteMJ technician on a ladder installing a CCTV dome camera on a steel beam",
     label: "Camera positioning",
+    real: true,
   },
   {
-    src: "/images/cctv/nvr-system.webp",
-    alt: "Illustrative photo of a CCTV monitoring system showing multiple camera views",
-    label: "CCTV monitoring",
+    src: "/images/real/britemj-interactive-display-setup.webp",
+    alt: "Two BriteMJ technicians setting up a large interactive display",
+    label: "Interactive display setup",
+    real: true,
   },
   {
     src: "/images/fencing/install-tech.webp",
@@ -33,9 +35,10 @@ const installationPhotos = [
     label: "Perimeter protection",
   },
   {
-    src: "/images/cctv/cameras-pole.webp",
-    alt: "Illustrative photo of outdoor CCTV cameras mounted on a pole",
-    label: "Outdoor surveillance",
+    src: "/images/real/britemj-keypad-door-install.webp",
+    alt: "Two BriteMJ technicians fitting an access-control keypad beside a door",
+    label: "Access control",
+    real: true,
   },
 ] as readonly {
   src: string;
