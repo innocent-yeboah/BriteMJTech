@@ -80,7 +80,7 @@ export function Navbar() {
             {siteConfig.contact.phone}
           </a>
           <Button href="/quote" variant="accent" size="sm">
-            Get a Free Quote
+            Book a Free Site Inspection
           </Button>
         </div>
 
@@ -121,7 +121,7 @@ export function Navbar() {
                 {siteConfig.contact.phone}
               </a>
               <Button href="/quote" variant="accent">
-                Get a Free Quote
+                Book a Free Site Inspection
               </Button>
             </li>
           </ul>

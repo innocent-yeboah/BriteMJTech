@@ -87,8 +87,8 @@ export function telLink(phone: string = siteConfig.contact.phone): string {
 export const mainNav = [
   { title: "Home", href: "/" },
   { title: "Services", href: "/services" },
-  { title: "About", href: "/about" },
   { title: "Examples", href: "/projects" },
+  { title: "About", href: "/about" },
   { title: "Contact", href: "/contact" },
 ] as const;
 
