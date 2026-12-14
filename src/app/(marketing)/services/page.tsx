@@ -94,7 +94,7 @@ export default function ServicesPage() {
           </div>
           <div className="mt-12 text-center">
             <Button href="/quote" variant="accent" size="lg">
-              Get a Free Quote <ArrowRight className="h-5 w-5" />
+              Book a Free Site Inspection <ArrowRight className="h-5 w-5" />
             </Button>
           </div>
         </Container>

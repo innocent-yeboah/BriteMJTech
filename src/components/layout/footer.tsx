@@ -115,7 +115,7 @@ export function Footer() {
               Our Services
             </h3>
             <ul className="mt-2.5 space-y-1.5 text-sm md:mt-4 md:space-y-2.5">
-              {services.slice(0, 6).map((service) => (
+              {services.slice(0, 7).map((service) => (
                 <li key={service.slug}>
                   <Link
                     href={`/services/${service.slug}`}
