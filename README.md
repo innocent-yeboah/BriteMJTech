@@ -71,7 +71,7 @@ actually store leads and send email, configure Supabase and Resend below.
 
 1. Create a project at [supabase.com](https://supabase.com).
 2. Apply the SQL migrations in `supabase/migrations/` **in filename order**
-   (`0001_init.sql` through `0005_revoke_public_lead_inserts.sql`). Paste each
+   (`0001_init.sql` through `0006_fix_supabase_advisors.sql`). Paste each
    file into the Supabase **SQL Editor**, or with the CLI:
 
    ```bash
@@ -88,6 +88,16 @@ actually store leads and send email, configure Supabase and Resend below.
    create leads through the `leads_staff_insert` policy.
 
    After it is applied, an anonymous insert that sets `status` must fail.
+
+   **`0006_fix_supabase_advisors.sql`** fixes the Supabase security and
+   performance advisor findings: it moves the RLS helper functions
+   (`is_admin`, `is_admin_or_manager`, `is_staff`, `has_role`) into a
+   non-exposed `private` schema, wraps `auth.uid()` in `(select ...)` in four
+   policies, adds nine foreign-key indexes and drops three redundant policies.
+   It is safe to run more than once. To undo it, run
+   `supabase/rollbacks/0006_fix_supabase_advisors.down.sql` (kept outside
+   `migrations/` so `supabase db push` never runs it). After applying, check
+   that `private` is **not** listed under Settings → API → Exposed schemas.
    Replace the URL and anon key, then:
 
    ```bash
@@ -169,7 +179,8 @@ src/
     ├── site.ts                # Company config & navigation
     ├── validations.ts         # Zod schemas
     └── utils.ts
-supabase/migrations/          # 0001–0005; apply in order (see setup step 3)
+supabase/migrations/          # 0001–0006; apply in order (see setup step 3)
+supabase/rollbacks/           # manual rollback scripts (never run by db push)
 ```
 
 ---
