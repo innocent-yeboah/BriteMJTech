@@ -78,8 +78,11 @@ actually store leads and send email, configure Supabase and Resend below.
    supabase db push
    ```
 
-   **Existing database:** if `0001`–`0004` are already applied, run only
-   `supabase/migrations/0005_revoke_public_lead_inserts.sql`. It is safe to
+   **Existing database:** `0001`–`0004` and `0006` are already applied on the
+   live database; `0005` and `0007` are not. `0005` and `0007` touch different
+   tables, so they can be applied in either order. To undo `0005`, run
+   `supabase/rollbacks/0005_revoke_public_lead_inserts.down.sql`.
+   `supabase/migrations/0005_revoke_public_lead_inserts.sql` is safe to
    run more than once. It removes the anonymous `INSERT` policies on `leads`
    and `enquiries` (`WITH CHECK (true)`), which let anyone holding the public
    anon key create rows and set staff fields such as `status`. Quote, contact,
@@ -98,6 +101,17 @@ actually store leads and send email, configure Supabase and Resend below.
    `supabase/rollbacks/0006_fix_supabase_advisors.down.sql` (kept outside
    `migrations/` so `supabase db push` never runs it). After applying, check
    that `private` is **not** listed under Settings → API → Exposed schemas.
+
+   **`0007_protect_users_privileged_columns.sql`** stops a signed-in user from
+   changing their own `role`, `is_active`, `email` or `id` in `public.users`
+   (and from inserting a non-staff row). A `BEFORE INSERT OR UPDATE` trigger
+   rejects those changes unless the caller is an active admin or a trusted
+   server role (`service_role`, `postgres`). Normal profile edits
+   (`full_name`, `phone`, `avatar_url`) still work, and admins still manage
+   roles through `/api/admin/users`, which uses the service role. It is safe
+   to run more than once. To undo it, run
+   `supabase/rollbacks/0007_protect_users_privileged_columns.down.sql`.
+
    Replace the URL and anon key, then:
 
    ```bash
@@ -179,7 +193,7 @@ src/
     ├── site.ts                # Company config & navigation
     ├── validations.ts         # Zod schemas
     └── utils.ts
-supabase/migrations/          # 0001–0006; apply in order (see setup step 3)
+supabase/migrations/          # 0001–0007; apply in order (see setup step 3)
 supabase/rollbacks/           # manual rollback scripts (never run by db push)
 ```
 
