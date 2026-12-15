@@ -61,7 +61,7 @@ function emailActuallySent(
  */
 async function confirmToSubmitter(
   tag: string,
-  data: { name: string; email: string },
+  data: Parameters<typeof sendLeadConfirmation>[0],
 ): Promise<void> {
   try {
     const sent = await sendLeadConfirmation(data);
