@@ -1,5 +1,15 @@
 import { Resend } from "resend";
-import { siteConfig } from "@/lib/site";
+import {
+  buildEnquiryNotification,
+  buildLeadConfirmation,
+  buildLeadNotification,
+  buildNewsletterConfirmation,
+  buildNewsletterNotification,
+  buildTestEmail,
+  type EnquiryEmailData,
+  type LeadConfirmationData,
+  type LeadEmailData,
+} from "@/lib/email-templates";
 
 /**
  * Transactional email via Resend on the verified
@@ -26,54 +36,12 @@ const internalInbox =
 
 const resend = resendApiKey ? new Resend(resendApiKey) : null;
 
-const brandBlue = "#1E3A5F";
-const brandDark = "#0A2540";
-const brandAccent = "#E63946";
-
-function shell(title: string, body: string): string {
-  return `
-  <div style="background:#f5f5f5;padding:32px 0;font-family:Segoe UI,Arial,sans-serif;color:#1a1a1a;">
-    <div style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 4px 24px rgba(10,37,64,0.1);">
-      <div style="background:${brandDark};padding:24px 32px;">
-        <h1 style="margin:0;color:#ffffff;font-size:20px;">Brite MJ Technologies</h1>
-        <p style="margin:4px 0 0;color:#8aa7cd;font-size:13px;">${siteConfig.tagline}</p>
-      </div>
-      <div style="padding:32px;">
-        <h2 style="margin:0 0 16px;color:${brandBlue};font-size:18px;">${title}</h2>
-        ${body}
-      </div>
-      <div style="background:#f0f4f9;padding:20px 32px;color:#5a6b82;font-size:12px;">
-        <p style="margin:0;">${siteConfig.address.full}</p>
-        <p style="margin:4px 0 0;">${siteConfig.contact.phone} &middot; ${siteConfig.contact.email}</p>
-        <p style="margin:8px 0 0;">
-          <a href="${siteConfig.url}" style="color:${brandAccent};text-decoration:none;">${siteConfig.url.replace(/^https?:\/\//, "")}</a>
-        </p>
-      </div>
-    </div>
-  </div>`;
-}
-
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
-
-function row(label: string, value?: string | null): string {
-  if (!value) return "";
-  return `<tr>
-    <td style="padding:8px 12px;background:#f0f4f9;font-weight:600;border-radius:6px 0 0 6px;white-space:nowrap;vertical-align:top;">${escapeHtml(label)}</td>
-    <td style="padding:8px 12px;">${escapeHtml(value)}</td>
-  </tr>`;
-}
-
 async function sendEmail(options: {
   to: string | string[];
   subject: string;
   html: string;
+  /** Plain-text alternative. */
+  text?: string;
   replyTo?: string;
 }): Promise<boolean> {
   if (!resend) {
@@ -88,6 +56,7 @@ async function sendEmail(options: {
       replyTo: options.replyTo || replyToEmail,
       subject: options.subject,
       html: options.html,
+      text: options.text,
     });
 
     if (error) {
@@ -117,139 +86,38 @@ export function getEmailConfigSummary() {
   };
 }
 
-interface LeadEmailData {
-  name: string;
-  email: string;
-  phone: string;
-  propertyType?: string;
-  propertySize?: string;
-  services?: string[];
-  message?: string;
-  inspectionDate?: string;
-  inspectionTime?: string;
-  source: string;
-}
-
 /** Notify the Brite MJ team about a new lead / quote request. */
 export async function sendLeadNotification(data: LeadEmailData): Promise<boolean> {
-  const safeName = escapeHtml(data.name);
-  const body = `
-    <p>A new lead has been submitted through the website.</p>
-    <table style="width:100%;border-collapse:separate;border-spacing:0 6px;font-size:14px;">
-      ${row("Name", data.name)}
-      ${row("Email", data.email)}
-      ${row("Phone", data.phone)}
-      ${row("Property", data.propertyType)}
-      ${row("Size", data.propertySize)}
-      ${row("Services", data.services?.join(", "))}
-      ${row("Inspection", [data.inspectionDate, data.inspectionTime].filter(Boolean).join(" @ "))}
-      ${row("Source", data.source)}
-      ${row("Message", data.message)}
-    </table>
-    <p style="margin-top:20px;">
-      <a href="mailto:${encodeURIComponent(data.email).replace(/%40/g, "@")}" style="background:${brandBlue};color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;">Reply to ${safeName}</a>
-    </p>`;
-
-  return sendEmail({
-    to: internalInbox,
-    replyTo: data.email,
-    subject: `New Lead: ${data.name.replace(/[\r\n]+/g, " ")} — ${(data.services?.[0] ?? "Enquiry").replace(/[\r\n]+/g, " ")}`,
-    html: shell("New Website Lead", body),
-  });
+  const email = buildLeadNotification(data);
+  return sendEmail({ to: internalInbox, replyTo: data.email, ...email });
 }
 
-/** Send a friendly confirmation to the person who submitted the form. */
-export async function sendLeadConfirmation(data: {
-  name: string;
-  email: string;
-}): Promise<boolean> {
-  const firstName = escapeHtml(data.name.split(" ")[0] || "there");
-  const body = `
-    <p>Hi ${firstName},</p>
-    <p>Thanks for contacting <strong>Brite MJ Technologies</strong>. We have your request. Someone from the team will call soon to arrange a <strong>free site visit</strong> and send a clear quote.</p>
-    <p>Need us sooner? Call or WhatsApp us:</p>
-    <p style="font-size:15px;">
-      📞 <a href="tel:${siteConfig.contact.phone}" style="color:${brandBlue};">${siteConfig.contact.phone}</a>
-      &nbsp;/&nbsp;
-      <a href="tel:${siteConfig.contact.phoneAlt}" style="color:${brandBlue};">${siteConfig.contact.phoneAlt}</a>
-    </p>
-    <p>Warm regards,<br/>The Brite MJ Technologies Team</p>`;
-
-  return sendEmail({
-    to: data.email,
-    replyTo: replyToEmail,
-    subject: "We've received your request — Brite MJ Technologies",
-    html: shell("Thank you for contacting us", body),
-  });
-}
-
-interface EnquiryEmailData {
-  name: string;
-  email: string;
-  phone?: string;
-  subject?: string;
-  message: string;
+/** Send a branded confirmation to the person who submitted the form. */
+export async function sendLeadConfirmation(
+  data: LeadConfirmationData,
+): Promise<boolean> {
+  const email = buildLeadConfirmation(data);
+  return sendEmail({ to: data.email, replyTo: replyToEmail, ...email });
 }
 
 /** Notify the team about a general enquiry (contact form). */
 export async function sendEnquiryNotification(
   data: EnquiryEmailData,
 ): Promise<boolean> {
-  const safeName = escapeHtml(data.name);
-  const body = `
-    <p>A new enquiry has been submitted through the contact form.</p>
-    <table style="width:100%;border-collapse:separate;border-spacing:0 6px;font-size:14px;">
-      ${row("Name", data.name)}
-      ${row("Email", data.email)}
-      ${row("Phone", data.phone)}
-      ${row("Subject", data.subject)}
-      ${row("Message", data.message)}
-    </table>
-    <p style="margin-top:20px;">
-      <a href="mailto:${encodeURIComponent(data.email).replace(/%40/g, "@")}" style="background:${brandBlue};color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;">Reply to ${safeName}</a>
-    </p>`;
-
-  return sendEmail({
-    to: internalInbox,
-    replyTo: data.email,
-    subject: `New Enquiry: ${(data.subject || data.name).replace(/[\r\n]+/g, " ")}`,
-    html: shell("New Contact Enquiry", body),
-  });
+  const email = buildEnquiryNotification(data);
+  return sendEmail({ to: internalInbox, replyTo: data.email, ...email });
 }
 
 /** Notify the team about a newsletter signup. */
 export async function sendNewsletterNotification(email: string): Promise<boolean> {
-  const body = `
-    <p>Someone subscribed to security tips and offers.</p>
-    <table style="width:100%;border-collapse:separate;border-spacing:0 6px;font-size:14px;">
-      ${row("Email", email)}
-      ${row("Source", "Website newsletter")}
-    </table>`;
-
-  return sendEmail({
-    to: internalInbox,
-    replyTo: email,
-    subject: `Newsletter signup: ${email}`,
-    html: shell("New Newsletter Subscriber", body),
-  });
+  const message = buildNewsletterNotification(email);
+  return sendEmail({ to: internalInbox, replyTo: email, ...message });
 }
 
 /** Confirm newsletter signup to the subscriber. */
 export async function sendNewsletterConfirmation(email: string): Promise<boolean> {
-  const body = `
-    <p>You're in.</p>
-    <p>Thanks for joining the Brite MJ Technologies list. We'll share practical security tips and occasional offers for homes and businesses in Accra.</p>
-    <p>If you ever need protection for your property, book a free site inspection anytime.</p>
-    <p style="margin-top:20px;">
-      <a href="${siteConfig.url}/quote" style="background:${brandAccent};color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;">Get a Free Quote</a>
-    </p>`;
-
-  return sendEmail({
-    to: email,
-    replyTo: replyToEmail,
-    subject: "You're subscribed — Brite MJ Technologies",
-    html: shell("Welcome to the list", body),
-  });
+  const message = buildNewsletterConfirmation();
+  return sendEmail({ to: email, replyTo: replyToEmail, ...message });
 }
 
 /** Admin diagnostic: send a test message to the internal inbox. */
@@ -269,14 +137,7 @@ export async function sendTestEmail(to?: string): Promise<{
   const ok = await sendEmail({
     to: recipient,
     replyTo: internalInbox,
-    subject: "Resend test — Brite MJ Technologies",
-    html: shell(
-      "Email system is ready",
-      `<p>This is a test message from the Brite MJ Technologies website.</p>
-       <p>Domain: <strong>britemjtechnologies.com</strong></p>
-       <p>From: <strong>${fromEmail}</strong></p>
-       <p>If you received this, lead and enquiry notifications are ready to send.</p>`,
-    ),
+    ...buildTestEmail(fromEmail),
   });
 
   return ok
