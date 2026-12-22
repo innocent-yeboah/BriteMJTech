@@ -226,7 +226,15 @@ export function Footer() {
       {/* Credit line below the footer content */}
       <div className="border-t border-white/10 bg-black/20">
         <p className="container py-3 text-center text-xs text-brand-100/60">
-          Powered by ApexStack Systems
+          Powered by{" "}
+          <a
+            href="https://apexstacksystems.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline-offset-2 transition-colors hover:text-white hover:underline"
+          >
+            ApexStack Systems
+          </a>
         </p>
       </div>
     </footer>
