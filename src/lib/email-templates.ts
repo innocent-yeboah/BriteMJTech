@@ -326,6 +326,10 @@ export interface LeadEmailData {
   inspectionDate?: string;
   inspectionTime?: string;
   source: string;
+  /** Set for submissions from the /promo 30% off form. */
+  isPromo?: boolean;
+  /** "New client" or "Existing client" (promo submissions only). */
+  clientType?: string;
 }
 
 function contactActions(name: string, email: string, phone: string | undefined, followUpSubject: string): { buttons: Button[]; wa: string | null } {
@@ -344,7 +348,10 @@ export function buildLeadNotification(data: LeadEmailData, now: Date = new Date(
   const services = (data.services ?? []).filter(Boolean);
   const firstService = services[0] ?? "General enquiry";
   const more = services.length > 1 ? " (+" + (services.length - 1) + " more)" : "";
-  const subject = oneLine("New Quote Request — " + firstService + more + " — " + data.name, 120);
+  const isPromo = data.isPromo === true;
+  const subject = isPromo
+    ? oneLine("[30% OFF PROMO] New 30% Off Promo Request — " + firstService + more + " — " + data.name, 120)
+    : oneLine("New Quote Request — " + firstService + more + " — " + data.name, 120);
   const inspection = [prettyDate(data.inspectionDate), clean(data.inspectionTime)].filter(Boolean).join(" at ");
   const { buttons: btns } = contactActions(data.name, data.email, data.phone, "Your request to Brite MJ Technologies");
   const adminUrl = siteConfig.url + "/admin/leads";
@@ -354,19 +361,36 @@ export function buildLeadNotification(data: LeadEmailData, now: Date = new Date(
     { label: "Email", value: data.email, href: mailtoHref(data.email) },
     { label: "Phone", value: data.phone, href: toWhatsAppNumber(data.phone) ? telHref(toWhatsAppNumber(data.phone) as string) : undefined },
   ];
+  const promoBadge = isPromo
+    ? '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:16px 0 0;"><tr>' +
+      '<td bgcolor="#E63946" style="background-color:#E63946;padding:8px 14px;font-family:' + FONT + ';font-size:13px;line-height:18px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#FFFFFF;">30% OFF PROMO &middot; Valid until 31 Jan 2027' +
+      (clean(data.clientType) ? " &middot; " + esc(clean(data.clientType)) : "") +
+      "</td></tr></table>"
+    : "";
+
   const requestFields: Field[] = [
+    ...(isPromo
+      ? [
+          { label: "Promotion", value: "30% off full packages (equipment + installation) — valid until 31 Jan 2027" },
+          { label: "Client type", value: data.clientType },
+          { label: "Site location", value: data.propertySize },
+        ]
+      : []),
     { label: "Property type", value: data.propertyType },
-    { label: "Size / scope", value: data.propertySize },
+    { label: "Size / scope", value: isPromo ? undefined : data.propertySize },
     { label: "Services", value: services.join(", ") },
     { label: "Preferred visit", value: inspection },
-    { label: "Source", value: data.source ? data.source.charAt(0).toUpperCase() + data.source.slice(1) : data.source },
+    { label: "Source", value: isPromo ? "Website promo form (/promo)" : data.source ? data.source.charAt(0).toUpperCase() + data.source.slice(1) : data.source },
   ];
   const messageFields: Field[] = [{ label: "Message", value: data.message, multiline: true }];
 
   const body =
-    kicker("New quote request") +
+    kicker(isPromo ? "New 30% off promo request" : "New quote request") +
     h1(esc(data.name)) +
-    refStrip("Quote request" + (services.length ? " · " + firstService + more : ""), when, "Website quote form") +
+    promoBadge +
+    (isPromo
+      ? refStrip("30% off promo request" + (services.length ? " · " + firstService + more : ""), when, "Website promo form")
+      : refStrip("Quote request" + (services.length ? " · " + firstService + more : ""), when, "Website quote form")) +
     detailsTable("Contact", contactFields) +
     detailsTable("Property & request", requestFields) +
     detailsTable("Customer message", messageFields) +
@@ -376,14 +400,15 @@ export function buildLeadNotification(data: LeadEmailData, now: Date = new Date(
 
   const html = wrap({
     title: subject,
-    preheader: "Quote request from " + clean(data.name) + (services.length ? " — " + firstService : "") + ". Reply, call or WhatsApp from this email.",
+    preheader: (isPromo ? "30% OFF PROMO request from " : "Quote request from ") + clean(data.name) + (services.length ? " — " + firstService : "") + ". Reply, call or WhatsApp from this email.",
     body,
-    footer: footer("internal", "Automatic notification from the website quote form. Replying to this email replies directly to the customer."),
+    footer: footer("internal", isPromo ? "Automatic notification from the website promo form. Replying to this email replies directly to the customer." : "Automatic notification from the website quote form. Replying to this email replies directly to the customer."),
   });
 
   const text = textBlock([
-    "NEW QUOTE REQUEST",
-    "Received " + when + " (Accra, GMT) · Website quote form",
+    isPromo ? "NEW 30% OFF PROMO REQUEST" : "NEW QUOTE REQUEST",
+    isPromo ? "30% OFF PROMO · Valid until 31 Jan 2027" + (clean(data.clientType) ? " · " + clean(data.clientType) : "") : false,
+    isPromo ? "Received " + when + " (Accra, GMT) · Website promo form" : "Received " + when + " (Accra, GMT) · Website quote form",
     "",
     "CONTACT",
     ...textFields(contactFields),
