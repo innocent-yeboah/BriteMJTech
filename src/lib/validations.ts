@@ -58,3 +58,35 @@ export const newsletterSchema = z.object({
 });
 
 export type NewsletterInput = z.infer<typeof newsletterSchema>;
+
+export const promoSchema = z.object({
+  name: z.string().trim().min(2, "Please enter your full name.").max(120),
+  phone: z
+    .string()
+    .trim()
+    .regex(phoneRegex, "Please enter a valid phone number."),
+  // Required: the leads table requires an email and the confirmation email needs it.
+  email: z.string().trim().email("Please enter a valid email address.").max(160),
+  clientType: z.enum(["New client", "Existing client"], {
+    errorMap: () => ({ message: "Please tell us if you are a new or existing client." }),
+  }),
+  services: z
+    .array(
+      z.enum([
+        "CCTV Camera Installation",
+        "Security & Electric Fencing",
+        "Networking",
+        "Remote Gate Control",
+        "Video Intercom",
+        "Smart Security Systems",
+      ]),
+    )
+    .min(1, "Please select at least one service you're interested in.")
+    .max(6),
+  location: z.string().trim().max(160).optional().or(z.literal("")),
+  message: z.string().trim().max(2000).optional().or(z.literal("")),
+  // Honeypot — bots fill this; humans leave it empty. Parsed then discarded.
+  company: z.string().optional().default(""),
+});
+
+export type PromoInput = z.infer<typeof promoSchema>;

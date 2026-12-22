@@ -12,7 +12,9 @@ import {
   contactSchema,
   quoteSchema,
   newsletterSchema,
+  promoSchema,
 } from "@/lib/validations";
+import { PROMO_LEAD_TAG, isPromoOpen } from "@/lib/promo";
 import { checkFormRateLimit } from "@/lib/rate-limit";
 import {
   issueConversionToken,
@@ -23,6 +25,8 @@ export interface ActionResult {
   ok: boolean;
   message: string;
   errors?: Record<string, string[]>;
+  /** Set when a promo submission arrives after the promotion ended or was switched off. */
+  ended?: boolean;
   /** Present only after a genuine successful quote submission (not honeypot). */
   conversionToken?: string;
 }
@@ -410,5 +414,162 @@ async function handleNewsletter(
   } catch (error) {
     console.error("[submitNewsletter] error:", error);
     return { ok: false, message: "Please try again in a moment." };
+  }
+}
+
+/**
+ * Handle a submission from the /promo 30% off form.
+ *
+ * Uses the same pipeline as the quote form: Upstash rate limit, Zod
+ * validation, honeypot, service-role insert into leads, team alert and
+ * customer confirmation emails. No schema change: leads.source stays
+ * 'website' (leads_source_check only allows website, referral, walk_in,
+ * call, whatsapp, social_media), and the promo tag is written at the start
+ * of leads.message.
+ */
+export async function submitPromo(
+  raw: Record<string, unknown>,
+): Promise<ActionResult> {
+  try {
+    return await handlePromo(raw);
+  } catch (error) {
+    console.error("[submitPromo] Unhandled error:", error);
+    return { ok: false, message: phoneFallbackMessage() };
+  }
+}
+
+async function handlePromo(
+  raw: Record<string, unknown>,
+): Promise<ActionResult> {
+  if (!isPromoOpen()) {
+    return {
+      ok: false,
+      ended: true,
+      message:
+        "This 30% off promotion has ended. You can still request a quote on our quote page.",
+    };
+  }
+
+  if (!(await checkFormRateLimit("quote"))) {
+    return {
+      ok: false,
+      message:
+        "You've sent a few requests very quickly. Please try again in a minute.",
+    };
+  }
+
+  const parsed = promoSchema.safeParse(raw);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      message: "Please review the highlighted fields and try again.",
+      errors: parsed.error.flatten().fieldErrors,
+    };
+  }
+
+  // Honeypot — silent accept, nothing stored or emailed.
+  if (parsed.data.company.trim()) {
+    return { ok: true, message: "Thank you." };
+  }
+
+  const data = parsed.data;
+  const location = data.location?.trim() || "";
+  const details = data.message?.trim() || "";
+  const tag = PROMO_LEAD_TAG + " | " + data.clientType + "]";
+  const message = [tag, location ? "Site location: " + location : "", details]
+    .filter(Boolean)
+    .join("\n");
+
+  const lead = {
+    name: data.name,
+    email: data.email,
+    phone: data.phone,
+    services: [...data.services],
+    message,
+  };
+
+  try {
+    const supabase = createAdminClient();
+    let stored = false;
+
+    if (supabase) {
+      const { error } = await supabase.from("leads").insert({
+        name: lead.name,
+        email: lead.email,
+        phone: lead.phone,
+        service_interest: lead.services,
+        property_type: null,
+        property_size: null,
+        message,
+        source: "website",
+        status: "new",
+      });
+      if (error) {
+        console.error("[submitPromo] Supabase insert failed:", error.message);
+      } else {
+        stored = true;
+      }
+    }
+
+    const emailResults = await Promise.allSettled([
+      sendLeadNotification({
+        name: lead.name,
+        email: lead.email,
+        phone: lead.phone,
+        services: lead.services,
+        message,
+        source: "website",
+        isPromo: true,
+        clientType: data.clientType,
+      }),
+    ]);
+
+    for (const result of emailResults) {
+      if (result.status === "rejected") {
+        console.error("[submitPromo] Email promise rejected:", result.reason);
+      } else if (result.value === false) {
+        console.error("[submitPromo] Email send returned false");
+      }
+    }
+
+    const emailed = emailActuallySent(emailResults);
+
+    if (stored && !emailed) {
+      console.error("[submitPromo] Lead stored but team notification email failed");
+    }
+    if (!stored && emailed) {
+      console.error(
+        "[submitPromo] CRITICAL: email delivered but Supabase lead storage failed or skipped",
+      );
+    }
+
+    if (!stored && (isProductionRuntime() || !emailed)) {
+      return { ok: false, message: phoneFallbackMessage() };
+    }
+
+    // Customer summary: their own details, without the internal promo tag.
+    await confirmToSubmitter("submitPromo", {
+      name: lead.name,
+      email: lead.email,
+      phone: lead.phone,
+      services: lead.services,
+      message:
+        [
+          "30% off promo request — " + data.clientType,
+          location ? "Site location: " + location : "",
+          details,
+        ]
+          .filter(Boolean)
+          .join("\n") || undefined,
+    });
+
+    return {
+      ok: true,
+      message:
+        "We've received your 30% off promo request and sent a confirmation to your email. Our team will contact you shortly.",
+    };
+  } catch (error) {
+    console.error("[submitPromo] Unexpected error:", error);
+    return { ok: false, message: phoneFallbackMessage() };
   }
 }

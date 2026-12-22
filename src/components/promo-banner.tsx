@@ -67,6 +67,8 @@ export function PromoBanner() {
 
   if (!promoBanner.enabled) return null;
   if (pathname?.startsWith("/admin") || pathname?.startsWith("/auth")) return null;
+  // Already on the promo page: no need to repeat the offer strip.
+  if (pathname === promoBanner.formPath) return null;
   if (hidden) return null;
 
   return (
@@ -139,7 +141,7 @@ function CtaAndPhone() {
   return (
     <>
       <Link
-        href="/quote"
+        href={promoBanner.formPath}
         className="inline-flex min-h-[40px] items-center justify-center rounded-md bg-white px-4 py-2 font-heading text-sm font-bold text-[#0A0A0A] shadow-sm transition-colors hover:bg-[#E63946] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A]"
       >
         Get 30% Off
