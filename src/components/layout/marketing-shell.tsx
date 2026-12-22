@@ -1,4 +1,5 @@
 import { Navbar } from "@/components/layout/navbar";
+import { PromoBanner } from "@/components/promo-banner";
 import { Footer } from "@/components/layout/footer";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { DeferredEffects } from "@/components/effects/deferred-effects";
@@ -16,6 +17,7 @@ export function MarketingShell({ children }: { children: React.ReactNode }) {
       >
         Skip to content
       </a>
+      <PromoBanner />
       <div className="relative z-10 flex min-h-screen flex-col">
         <Navbar />
         <main id="main" className="flex-1">
