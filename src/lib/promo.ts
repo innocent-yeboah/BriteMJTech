@@ -12,8 +12,6 @@ export const promoBanner = {
   enabled: true,
   /** Last moment the promotion is open. Accra is UTC+0, so this is 23:59:59 on 31 Jan 2027 in Accra. */
   endsAt: "2027-01-31T23:59:59Z",
-  /** Versioned sessionStorage key: dismissing this promo never hides a future one. */
-  storageKey: "britemj_promo_30_jan2027_dismissed",
   /** Where the banner's call-to-action button goes. */
   formPath: "/promo",
 } as const;
