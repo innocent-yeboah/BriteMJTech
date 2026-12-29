@@ -10,6 +10,7 @@ import { createClient } from "@/lib/supabase/client";
 import { leadSchema, type LeadFormData } from "@/lib/validations/admin";
 import { SERVICES_LIST, PROPERTY_TYPES, PROPERTY_SIZES } from "@/lib/admin/constants";
 import type { Lead } from "@/types/database";
+import type { z } from "zod";
 
 export default function EditLeadPage() {
   const params = useParams();
@@ -27,7 +28,7 @@ export default function EditLeadPage() {
     formState: { errors },
     setValue,
     reset,
-  } = useForm<LeadFormData>({
+  } = useForm<z.input<typeof leadSchema>, unknown, LeadFormData>({
     resolver: zodResolver(leadSchema),
   });
 

@@ -9,6 +9,7 @@ import { Input, Textarea, Select, MultiSelect, Button } from "@/components/admin
 import { createClient } from "@/lib/supabase/client";
 import { leadSchema, type LeadFormData } from "@/lib/validations/admin";
 import { SERVICES_LIST, PROPERTY_TYPES, PROPERTY_SIZES } from "@/lib/admin/constants";
+import type { z } from "zod";
 
 export default function NewLeadPage() {
   const router = useRouter();
@@ -21,7 +22,7 @@ export default function NewLeadPage() {
     handleSubmit,
     formState: { errors },
     setValue,
-  } = useForm<LeadFormData>({
+  } = useForm<z.input<typeof leadSchema>, unknown, LeadFormData>({
     resolver: zodResolver(leadSchema),
     defaultValues: {
       status: "new",

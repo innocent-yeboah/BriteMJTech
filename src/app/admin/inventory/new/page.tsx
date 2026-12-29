@@ -9,6 +9,7 @@ import { Input, Textarea, Select, Button } from "@/components/admin/ui/form-fiel
 import { createClient } from "@/lib/supabase/client";
 import { inventorySchema, type InventoryFormData } from "@/lib/validations/admin";
 import { INVENTORY_CATEGORY_CONFIG } from "@/lib/admin/constants";
+import type { z } from "zod";
 
 export default function NewInventoryPage() {
   const router = useRouter();
@@ -19,7 +20,7 @@ export default function NewInventoryPage() {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<InventoryFormData>({
+  } = useForm<z.input<typeof inventorySchema>, unknown, InventoryFormData>({
     resolver: zodResolver(inventorySchema),
     defaultValues: {
       quantity: 0,

@@ -4,8 +4,9 @@ import { leadSchema } from "@/lib/validations/admin";
 
 export async function GET(
   _request: NextRequest,
-  { params }: { params: { id: string } },
+  { params }: { params: Promise<{ id: string }> },
 ) {
+  const { id } = await params;
   const auth = await requireStaff();
   if (!auth.ok) {
     return NextResponse.json({ error: auth.error }, { status: auth.status });
@@ -15,7 +16,7 @@ export async function GET(
     const { data, error } = await auth.supabase
       .from("leads")
       .select("*, assigned_user:users!leads_assigned_to_fkey(id, full_name, email)")
-      .eq("id", params.id)
+      .eq("id", id)
       .single();
 
     if (error) throw error;
@@ -32,8 +33,9 @@ export async function GET(
 
 export async function PUT(
   request: NextRequest,
-  { params }: { params: { id: string } },
+  { params }: { params: Promise<{ id: string }> },
 ) {
+  const { id } = await params;
   const auth = await requireStaff();
   if (!auth.ok) {
     return NextResponse.json({ error: auth.error }, { status: auth.status });
@@ -49,7 +51,7 @@ export async function PUT(
         ...validated,
         email: validated.email || null,
       })
-      .eq("id", params.id)
+      .eq("id", id)
       .select()
       .single();
 
@@ -67,15 +69,16 @@ export async function PUT(
 
 export async function DELETE(
   _request: NextRequest,
-  { params }: { params: { id: string } },
+  { params }: { params: Promise<{ id: string }> },
 ) {
+  const { id } = await params;
   const auth = await requireStaff();
   if (!auth.ok) {
     return NextResponse.json({ error: auth.error }, { status: auth.status });
   }
 
   try {
-    const { error } = await auth.supabase.from("leads").delete().eq("id", params.id);
+    const { error } = await auth.supabase.from("leads").delete().eq("id", id);
 
     if (error) throw error;
 

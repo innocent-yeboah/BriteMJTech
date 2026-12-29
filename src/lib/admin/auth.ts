@@ -14,10 +14,10 @@ export type AuthProfile = {
  * Require an authenticated, active admin for sensitive system security routes.
  */
 export async function requireAdmin(): Promise<
-  | { ok: true; profile: AuthProfile; supabase: ReturnType<typeof createClient> }
+  | { ok: true; profile: AuthProfile; supabase: Awaited<ReturnType<typeof createClient>> }
   | { ok: false; status: number; error: string }
 > {
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -48,10 +48,10 @@ export async function requireAdmin(): Promise<
 }
 
 export async function requireStaff(): Promise<
-  | { ok: true; profile: AuthProfile; supabase: ReturnType<typeof createClient> }
+  | { ok: true; profile: AuthProfile; supabase: Awaited<ReturnType<typeof createClient>> }
   | { ok: false; status: number; error: string }
 > {
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();

@@ -33,7 +33,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     if (error instanceof z.ZodError) {
       return NextResponse.json(
-        { ok: false, message: error.errors[0]?.message || "Invalid email." },
+        { ok: false, message: error.issues[0]?.message || "Invalid email." },
         { status: 400 },
       );
     }

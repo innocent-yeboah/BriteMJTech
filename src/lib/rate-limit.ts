@@ -14,8 +14,8 @@ const WINDOW_MS = 60_000;
 
 const memoryBucket = new Map<string, { count: number; resetAt: number }>();
 
-function getClientIp(): string {
-  const h = headers();
+async function getClientIp(): Promise<string> {
+  const h = await headers();
   return (
     h.get("x-forwarded-for")?.split(",")[0]?.trim() ||
     h.get("x-real-ip")?.trim() ||
@@ -65,7 +65,7 @@ function getUpstashLimiter(): Ratelimit | null {
 export async function checkFormRateLimit(
   bucket: "quote" | "enquiry" | "newsletter" = "quote",
 ): Promise<boolean> {
-  const ip = getClientIp();
+  const ip = await getClientIp();
   const key = `${bucket}:${ip}`;
   const limiter = getUpstashLimiter();
 

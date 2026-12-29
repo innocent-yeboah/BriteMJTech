@@ -10,6 +10,7 @@ import { createClient } from "@/lib/supabase/client";
 import { expenseSchema, type ExpenseFormData } from "@/lib/validations/admin";
 import { EXPENSE_CATEGORY_CONFIG } from "@/lib/admin/constants";
 import type { Project } from "@/types/database";
+import type { z } from "zod";
 
 export default function NewExpensePage() {
   const router = useRouter();
@@ -21,7 +22,7 @@ export default function NewExpensePage() {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<ExpenseFormData>({
+  } = useForm<z.input<typeof expenseSchema>, unknown, ExpenseFormData>({
     resolver: zodResolver(expenseSchema),
     defaultValues: {
       expense_date: new Date().toISOString().split("T")[0],

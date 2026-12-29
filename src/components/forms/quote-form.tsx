@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { quoteSchema, type QuoteInput } from "@/lib/validations";
 import { submitQuote } from "@/app/actions/submit";
+import type { z } from "zod";
 import { Input, Textarea, Select, Label, FieldError } from "@/components/ui/field";
 import { Button } from "@/components/ui/button";
 import { services, propertyTypes } from "@/lib/data";
@@ -51,7 +52,7 @@ export function QuoteForm() {
     watch,
     setValue,
     formState: { errors, isSubmitting },
-  } = useForm<QuoteInput>({
+  } = useForm<z.input<typeof quoteSchema>, unknown, QuoteInput>({
     resolver: zodResolver(quoteSchema),
     mode: "onTouched",
     defaultValues: {

@@ -9,6 +9,7 @@ import { submitEnquiry } from "@/app/actions/submit";
 import { Input, Textarea, Select, Label, FieldError } from "@/components/ui/field";
 import { Button } from "@/components/ui/button";
 import { services } from "@/lib/data";
+import type { z } from "zod";
 
 const SUBMIT_FAILED_MESSAGE =
   "We couldn't send your message. Please check your connection and try again, or call us on " +
@@ -26,7 +27,7 @@ export function ContactForm() {
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm<ContactInput>({
+  } = useForm<z.input<typeof contactSchema>, unknown, ContactInput>({
     resolver: zodResolver(contactSchema),
     defaultValues: {
       name: "",
