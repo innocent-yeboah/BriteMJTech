@@ -12,8 +12,8 @@
     "smoke:leads": "node scripts/smoke-lead-path.mjs"
   },
   "dependencies": {
-    "@hookform/resolvers": "^3.9.0",
-    "@sentry/nextjs": "^10.69.0",
+    "@hookform/resolvers": "^5.9.2",
+    "@sentry/nextjs": "10.78.3",
     "@supabase/ssr": "^0.5.1",
     "@supabase/supabase-js": "^2.45.4",
     "@upstash/ratelimit": "^2.0.8",
@@ -21,13 +21,13 @@
     "@vercel/analytics": "^2.0.1",
     "clsx": "^2.1.1",
     "lucide-react": "^0.446.0",
-    "next": "^14.2.35",
+    "next": "15.5.31",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-hook-form": "^7.53.0",
-    "resend": "^4.0.0",
+    "resend": "6.51.2",
     "tailwind-merge": "^2.5.2",
-    "zod": "^3.23.8"
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/node": "^20.16.10",
@@ -35,9 +35,14 @@
     "@types/react-dom": "^18.3.0",
     "autoprefixer": "^10.4.20",
     "eslint": "^8.57.1",
-    "eslint-config-next": "^14.2.35",
-    "postcss": "^8.4.47",
+    "eslint-config-next": "15.5.31",
+    "postcss": "8.5.35",
     "tailwindcss": "^3.4.13",
     "typescript": "^5.6.2"
+  },
+  "overrides": {
+    "postcss": "$postcss",
+    "browserslist": "^4.30.0",
+    "baseline-browser-mapping": "^2.11.46"
   }
 }

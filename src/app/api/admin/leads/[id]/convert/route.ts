@@ -3,8 +3,9 @@ import { requireStaff } from "@/lib/admin/auth";
 
 export async function POST(
   _request: NextRequest,
-  { params }: { params: { id: string } },
+  { params }: { params: Promise<{ id: string }> },
 ) {
+  const { id } = await params;
   const auth = await requireStaff();
   if (!auth.ok) {
     return NextResponse.json({ error: auth.error }, { status: auth.status });
@@ -14,7 +15,7 @@ export async function POST(
     const { data: lead, error: leadError } = await auth.supabase
       .from("leads")
       .select("*")
-      .eq("id", params.id)
+      .eq("id", id)
       .single();
 
     if (leadError || !lead) {
@@ -41,7 +42,7 @@ export async function POST(
     const { error: updateError } = await auth.supabase
       .from("leads")
       .update({ status: "won", won_at: new Date().toISOString() })
-      .eq("id", params.id);
+      .eq("id", id);
 
     if (updateError) throw updateError;
 

@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { promoSchema, type PromoInput } from "@/lib/validations";
 import { submitPromo } from "@/app/actions/submit";
+import type { z } from "zod";
 import { Input, Textarea, Label, FieldError } from "@/components/ui/field";
 import {
   promoBanner,
@@ -119,7 +120,7 @@ export function PromoForm() {
     watch,
     setValue,
     formState: { errors, isSubmitting },
-  } = useForm<PromoInput>({
+  } = useForm<z.input<typeof promoSchema>, unknown, PromoInput>({
     resolver: zodResolver(promoSchema),
     mode: "onTouched",
     defaultValues: {

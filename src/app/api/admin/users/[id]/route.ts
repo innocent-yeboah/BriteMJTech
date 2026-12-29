@@ -12,7 +12,7 @@ const updateUserSchema = z.object({
 
 export async function PUT(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   const auth = await requireAdmin();
   if (!auth.ok) {
@@ -30,7 +30,7 @@ export async function PUT(
   try {
     const body = await request.json();
     const input = updateUserSchema.parse(body);
-    const userId = params.id;
+    const { id: userId } = await params;
 
     // Prevent an admin from locking themselves out of the last admin seat.
     if (userId === auth.profile.id && input.role && input.role !== "admin") {
@@ -88,7 +88,7 @@ export async function PUT(
     return NextResponse.json({ data });
   } catch (error) {
     if (error instanceof z.ZodError) {
-      return NextResponse.json({ error: error.errors[0]?.message || "Invalid data." }, { status: 400 });
+      return NextResponse.json({ error: error.issues[0]?.message || "Invalid data." }, { status: 400 });
     }
     return NextResponse.json({ error: "Failed to update user." }, { status: 500 });
   }

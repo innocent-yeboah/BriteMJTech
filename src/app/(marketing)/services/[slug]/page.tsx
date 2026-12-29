@@ -20,7 +20,7 @@ import {
 import { createPageMetadata } from "@/lib/seo";
 
 type PageProps = {
-  params: Promise<{ slug: string }> | { slug: string };
+  params: Promise<{ slug: string }>;
 };
 
 async function resolveParams(params: PageProps["params"]) {

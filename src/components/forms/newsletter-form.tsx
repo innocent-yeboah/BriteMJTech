@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Send, CheckCircle2 } from "lucide-react";
 import { newsletterSchema, type NewsletterInput } from "@/lib/validations";
 import { submitNewsletter } from "@/app/actions/submit";
+import type { z } from "zod";
 
 export function NewsletterForm() {
   const [done, setDone] = useState(false);
@@ -14,7 +15,7 @@ export function NewsletterForm() {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm<NewsletterInput>({
+  } = useForm<z.input<typeof newsletterSchema>, unknown, NewsletterInput>({
     resolver: zodResolver(newsletterSchema),
     defaultValues: { email: "", company: "" },
   });

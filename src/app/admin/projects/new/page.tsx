@@ -10,6 +10,7 @@ import { createClient } from "@/lib/supabase/client";
 import { projectSchema, type ProjectFormData } from "@/lib/validations/admin";
 import { PROJECT_TYPE_CONFIG } from "@/lib/admin/constants";
 import type { User } from "@/types/database";
+import type { z } from "zod";
 
 export default function NewProjectPage() {
   const router = useRouter();
@@ -21,7 +22,7 @@ export default function NewProjectPage() {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<ProjectFormData>({
+  } = useForm<z.input<typeof projectSchema>, unknown, ProjectFormData>({
     resolver: zodResolver(projectSchema),
     defaultValues: {
       status: "planning",

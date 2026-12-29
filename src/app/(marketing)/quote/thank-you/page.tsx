@@ -35,11 +35,11 @@ const steps = [
 ];
 
 type PageProps = {
-  searchParams?: Promise<{ token?: string }> | { token?: string };
+  searchParams?: Promise<{ token?: string }>;
 };
 
 export default async function ThankYouPage({ searchParams }: PageProps) {
-  const params = await Promise.resolve(searchParams ?? {});
+  const params = await Promise.resolve(searchParams ?? ({} as { token?: string }));
   const token =
     typeof params.token === "string" && params.token.length > 0
       ? params.token

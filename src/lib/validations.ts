@@ -68,7 +68,7 @@ export const promoSchema = z.object({
   // Required: the leads table requires an email and the confirmation email needs it.
   email: z.string().trim().email("Please enter a valid email address.").max(160),
   clientType: z.enum(["New client", "Existing client"], {
-    errorMap: () => ({ message: "Please tell us if you are a new or existing client." }),
+    error: "Please tell us if you are a new or existing client.",
   }),
   services: z
     .array(
